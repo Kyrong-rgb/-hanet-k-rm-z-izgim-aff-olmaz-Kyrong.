@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>KYRONG</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: monospace;
+  color: white;
+}
+
+/* MATRIX ARKAPLAN */
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* ORTA ALAN */
+.container {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* 👇 BURASI GÜNCELLENDİ */
+.header {
+  margin-bottom: 30px; /* yazıdan ayırma */
+  transform: translateY(-20px); /* biraz yukarı alma */
+}
+
+/* EMOJI */
+.rose {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* KYRONG */
+h1 {
+  font-size: 90px;
+  color: #00aaff;
+  text-shadow: 0 0 20px #00aaff;
+  margin: 0;
+  letter-spacing: 6px;
+}
+
+/* ALT YAZI */
+.text {
+  margin-top: 70px;
+  font-size: 28px;
+  color: #c0c0c0;
+  max-width: 900px;
+}
+
+/* LINKLER */
+.links {
+  margin-top: 40px;
+}
+
+.links a {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 18px;
+  font-size: 18px;
+  color: #00ffcc;
+  border: 1px solid #00ffcc;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.links a:hover {
+  background: #00ffcc;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+  <!-- KYRONG + EMOJI GRUBU -->
+  <div class="header">
+    <div class="rose">🥀</div>
+    <h1>KYRONG</h1>
+  </div>
+
+  <div class="text">
+    "Yola başladıklarınızı yolda bulduklarınıza değişmeyin"
+  </div>
+
+  <div class="links">
+    <a href="https://instagram.com/vd.mrt7.7" target="_blank">Instagram</a>
+    <a href="https://wa.me/905362970149" target="_blank">WhatsApp</a>
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%^&*";
+letters = letters.split("");
+
+let fontSize = 16;
+let columns = canvas.width / fontSize;
+
+let drops = Array(Math.floor(columns)).fill(1);
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#0f0";
+  ctx.font = fontSize + "px monospace";
+
+  for (let i = 0; i < drops.length; i++) {
+    let text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 35);
+</script>
+
+</body>
+</html>
